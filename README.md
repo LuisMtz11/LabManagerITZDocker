@@ -69,19 +69,10 @@ Inicia el servidor de desarrollo con Vite:
 npm run dev
 ```
 
-## Scripts Disponibles (Frontend)
-
-| Comando           | Descripción                                                  |
-| :---------------- | :----------------------------------------------------------- |
-| `npm run dev`     | Inicia el servidor de desarrollo con Vite.                   |
-| `npm run build`   | Genera la compilación optimizada para producción en `dist/`. |
-| `npm run preview` | Previsualiza localmente la build de producción.              |
-| `npm run lint`    | Ejecuta ESLint para verificar la calidad del código.         |
-
 ## Módulos Principales
 
-- **Inventario de Equipos:** Registro individual y carga masiva mediante plantillas Excel (`.xlsx`), seguimiento de estados (`Activo`, `En mantenimiento`, `Inactivo`, `Baja`, `Extraviado`, `En Evento`) y visualización de periféricos vinculados.
-- **Gestión de Periféricos:** Control de monitores, teclados y mouses con importación masiva, asignación única por tipo de equipo, cambio rápido de estado e historial de incidencias.
+- **Inventario de Equipos:** Registro individual y carga masiva mediante plantillas Excel (`.xlsx`) (AGREGAR TODOS LOS EQUIPOS CON ESTADO "Activo"), seguimiento de estados (`Activo`, `En mantenimiento`, `Inactivo`, `Baja`, `Extraviado`, `En Evento`) y visualización de periféricos vinculados.
+- **Gestión de Periféricos:** Control de monitores, teclados y mouses con importación masiva, asignación única por tipo de equipo (AGREGAR TODOS LOS PERIFERICOS CON ESTADO "Activo"), cambio rápido de estado e historial de incidencias.
 - **Mantenimiento:** Control de tickets preventivos y correctivos, bitácora de seguimiento y programación semestral por área.
 - **Movimientos y Eventos:** Préstamos internos/externos con fecha de retorno, confirmación de devolución y reserva de equipos para eventos institucionales.
 - **Catálogos y Usuarios:** Administración de edificios, áreas, carreras, marcas, modelos y control de acceso basado en roles (`admin`, `auxiliar`, `servicio`).
