@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: labmanager_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin_lab
+      POSTGRES_PASSWORD: PasswordSeguro2026!
+      POSTGRES_DB: labmanager_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin_lab -d labmanager_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: labmanager_app
+    restart: always
+    ports:
+      - "80:4000"
+    environment:
+      PORT: 4000
+      DB_USER: admin_lab
+      DB_PASSWORD: PasswordSeguro2026!
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: labmanager_db
+      JWT_SECRET: cambia_esta_clave_secreta_por_la_tuya
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
