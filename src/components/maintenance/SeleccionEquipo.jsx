@@ -47,7 +47,7 @@ export default function SeleccionEquipo({ onSeleccionar }) {
  
   useEffect(() => { cargarAtencion(); }, [cargarAtencion]);
  
-  // Equipos del área elegida
+  // Equipos del área elegida (filtrados: solo Activos y sin movimiento ni evento activo)
   useEffect(() => {
     if (!areaSeleccionada) { setEquiposSugeridos([]); return; }
     (async () => {
@@ -55,7 +55,12 @@ export default function SeleccionEquipo({ onSeleccionar }) {
       try {
         const res = await authFetch(`/equipos?area=${areaSeleccionada}`);
         const data = await res.json();
-        setEquiposSugeridos(Array.isArray(data) ? data : data.equipos || []);
+        const lista = Array.isArray(data) ? data : data.equipos || [];
+        setEquiposSugeridos(
+          lista.filter(
+            eq => eq.estado === 'Activo' && !eq.movimiento_pendiente_id && !eq.evento_activo
+          )
+        );
       } catch {
         Swal.fire('Error', 'No se pudieron cargar los equipos', 'error');
       } finally {
@@ -65,11 +70,11 @@ export default function SeleccionEquipo({ onSeleccionar }) {
   }, [areaSeleccionada]);
  
   return (
-    <div className="min-h-screen bg-gray-50 p-6 space-y-6">
+    <div className="min-h-screen bg-gray-50 p-3 sm:p-6 space-y-6">
  
       {/* Equipos que requieren atención */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center">
               <AlertCircle size={16} className="text-red-600" />
@@ -138,7 +143,7 @@ export default function SeleccionEquipo({ onSeleccionar }) {
           </div>
           <div>
             <h2 className="text-base font-bold text-gray-800">Seleccionar equipo</h2>
-            <p className="text-xs text-gray-500">Elige un área para ver todos sus equipos</p>
+            <p className="text-xs text-gray-500">Elige un área para ver equipos Activos sin traslado ni evento activo</p>
           </div>
         </div>
  
@@ -173,7 +178,9 @@ export default function SeleccionEquipo({ onSeleccionar }) {
           )}
  
           {areaSeleccionada && equiposSugeridos.length === 0 && !buscandoEquipos && (
-            <p className="text-center text-gray-500 text-sm">No hay equipos en esta área.</p>
+            <p className="text-center text-gray-500 text-sm">
+              No hay equipos elegibles en esta área (deben estar Activos y sin movimiento ni evento activo).
+            </p>
           )}
         </div>
       </div>

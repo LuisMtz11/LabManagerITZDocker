@@ -184,7 +184,7 @@ const ProgramaPreventivo = () => {
       {/* Modal completar programa */}
       {programaCompletar && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
               <div>
                 <h3 className="font-bold text-gray-800">Confirmar mantenimiento completado</h3>
@@ -224,7 +224,7 @@ const ProgramaPreventivo = () => {
       )}
 
       {/* Barra superior */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-gray-800">Programa de Mantenimiento Preventivo</h2>
           <p className="text-xs text-gray-500 mt-0.5">Referencia a la norma ISO 9001:2015 7.1.3, 7.1.4</p>

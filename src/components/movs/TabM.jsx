@@ -72,12 +72,12 @@ const TablaMovimientos = ({ movimientos, onConfirmarDevolucion, puedeConfirmar }
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
  
       {/* Cabecera y Controles */}
-      <div className="px-6 py-4 border-b border-gray-100">
-        <div className="flex justify-between items-center">
+      <div className="px-4 sm:px-6 py-4 border-b border-gray-100">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
           <h3 className="text-sm font-bold text-gray-800">Historial de Traslados</h3>
           
-          <div className="flex gap-2 items-center">
-            <div className="relative">
+          <div className="flex flex-col sm:flex-row gap-2 sm:items-center w-full sm:w-auto">
+            <div className="relative flex-1 sm:flex-initial">
               <Search
                 size={13}
                 className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
@@ -87,7 +87,7 @@ const TablaMovimientos = ({ movimientos, onConfirmarDevolucion, puedeConfirmar }
                 placeholder="Buscar SCOMP, usuario, solicitante o evento…"
                 value={busqueda}
                 onChange={e => setBusqueda(e.target.value)}
-                className="pl-8 pr-3 py-1.5 border border-gray-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 outline-none w-72 transition-all"
+                className="pl-8 pr-3 py-1.5 border border-gray-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 outline-none w-full sm:w-72 transition-all"
               />
             </div>
             

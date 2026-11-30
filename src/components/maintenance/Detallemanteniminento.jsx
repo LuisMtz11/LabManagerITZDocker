@@ -59,9 +59,21 @@ export default function DetalleMantenimiento({ equipoBase, onVolver }) {
  
   // Mantenimiento que sigue sin cerrar (solo puede haber uno por equipo)
   const abierto = historial.find(h => h.estado === 'Pendiente' || h.estado === 'En proceso');
- 
-  // Un fallo crítico crea un mantenimiento nuevo, así que sigue la misma regla del formulario
-  const puedeReportarFallo = !abierto && equipo?.estado !== 'Baja';
+
+  const tieneMovimientoActivo = Boolean(equipo?.movimiento_activo || equipo?.movimiento_pendiente_id);
+  const tieneEventoActivo = Boolean(equipo?.evento_activo);
+  const motivoRestriccion = !equipo
+    ? null
+    : equipo.estado !== 'Activo'
+      ? `El equipo tiene estado "${equipo.estado}". Solo se puede registrar mantenimiento a equipos con estado "Activo".`
+      : tieneMovimientoActivo
+        ? 'El equipo tiene un movimiento activo pendiente de devolución.'
+        : tieneEventoActivo
+          ? 'El equipo está asignado a un evento activo sin devolver.'
+          : null;
+
+  // Un fallo crítico crea un mantenimiento nuevo, así que sigue las mismas reglas del formulario
+  const puedeReportarFallo = !abierto && !motivoRestriccion;
  
   const handleImprimir = () => {
     if (!imprimirHistorial(equipo, historial)) {
@@ -83,7 +95,7 @@ export default function DetalleMantenimiento({ equipoBase, onVolver }) {
   );
  
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-3 sm:p-6">
       {registroEditando && (
         <ModalActualizarRegistro
           registro={registroEditando}
@@ -107,11 +119,11 @@ export default function DetalleMantenimiento({ equipoBase, onVolver }) {
       </div>
  
       {/* Header del equipo */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-start justify-between">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6 mb-6">
+        <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-2xl font-bold text-gray-900">Mantenimiento: {equipo.id_scomp}</h1>
+            <div className="flex flex-wrap items-center gap-3 mb-2">
+              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Mantenimiento: {equipo.id_scomp}</h1>
               <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getEstadoEquipoColor(equipo.estado)}`}>
                 ● {equipo.estado}
               </span>
@@ -120,7 +132,7 @@ export default function DetalleMantenimiento({ equipoBase, onVolver }) {
               {equipo.marca} {equipo.modelo} · S/N: {equipo.no_serie || 'N/D'}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 w-full sm:w-auto">
             <button
               onClick={handleImprimir}
               disabled={historial.length === 0}
@@ -146,6 +158,7 @@ export default function DetalleMantenimiento({ equipoBase, onVolver }) {
           equipo={equipo}
           abierto={abierto}
           equipoBaja={equipo.estado === 'Baja'}
+          motivoRestriccion={motivoRestriccion}
           onGuardado={recargar}
           onActualizarAbierto={setRegistroEditando}
         />

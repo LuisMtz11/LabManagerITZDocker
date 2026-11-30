@@ -236,7 +236,7 @@ const PreviewTable = ({ data, loading }) => {
   return (
     <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
       {/* Header de la tabla */}
-      <div className="px-5 py-3.5 border-b border-gray-100 flex items-center justify-between">
+      <div className="px-4 sm:px-5 py-3.5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-bold text-gray-800">{data.title}</h3>
           <p className="text-[11px] text-gray-400 mt-0.5">{data.total} registro{data.total !== 1 ? 's' : ''} encontrados</p>
@@ -477,10 +477,10 @@ export default function Reports() {
  
   /* ── render ── */
   return (
-    <div className="p-8 bg-slate-50 min-h-screen w-full font-sans">
+    <div className="p-3 sm:p-6 bg-slate-50 min-h-screen w-full font-sans">
  
       {/* Header */}
-      <div className="flex justify-between items-start mb-8">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 sm:mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-1 h-6 bg-blue-600 rounded-full" />
@@ -492,7 +492,7 @@ export default function Reports() {
         </div>
  
         {/* Botones de acción */}
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3 w-full lg:w-auto">
           <button
             onClick={handlePreview}
             disabled={loadingPrev}

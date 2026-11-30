@@ -127,11 +127,11 @@ export default function Home() {
   // Skeleton de carga para evitar saltos de pantalla
   if (loading) {
     return (
-      <div className="p-6 sm:p-8 bg-slate-50 min-h-screen space-y-8 animate-pulse font-sans">
+      <div className="p-3 sm:p-6 bg-slate-50 min-h-screen space-y-6 sm:space-y-8 animate-pulse font-sans">
         <div className="flex flex-col sm:flex-row justify-between gap-4">
           <div className="space-y-2">
-            <div className="h-8 bg-slate-200 rounded-lg w-64" />
-            <div className="h-4 bg-slate-200 rounded-lg w-96" />
+            <div className="h-8 bg-slate-200 rounded-lg w-48 sm:w-64" />
+            <div className="h-4 bg-slate-200 rounded-lg w-64 sm:w-96 max-w-full" />
           </div>
           <div className="h-10 bg-slate-200 rounded-xl w-36" />
         </div>
@@ -167,9 +167,9 @@ export default function Home() {
   const rolDotClass = getRolDotClass(rol);
 
   return (
-    <div className="p-6 sm:p-8 bg-slate-50 min-h-screen space-y-8 font-sans">
+    <div className="p-3 sm:p-6 bg-slate-50 min-h-screen space-y-6 sm:space-y-8 font-sans">
       {/* ── Encabezado Ejecutivo del Dashboard ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-100 shadow-xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl border border-slate-100 shadow-xs">
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
@@ -286,7 +286,7 @@ export default function Home() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 mt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-2">
               {/* Eventos / Préstamos */}
               <div className="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100">
                 <div className="flex items-center gap-2 text-indigo-700 mb-1">

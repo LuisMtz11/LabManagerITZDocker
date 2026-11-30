@@ -71,7 +71,7 @@ const ModalAgregarMarcaModelo = ({ isOpen, onClose, marcas, api, onSuccess }) =>
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 backdrop-blur-sm">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
+      <div className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center p-6 border-b border-gray-100">
           <h2 className="text-xl font-bold text-gray-800">Agregar marca y modelo</h2>
           <button onClick={cerrar} className="text-gray-400 hover:bg-gray-100 p-2 rounded-lg">

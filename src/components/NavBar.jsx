@@ -100,19 +100,13 @@ const confirmarLogout = () => {
  
       {/* ── Banda decorativa superior ── */}
       <div style={{ display: "flex", alignItems: "stretch", height: "48px", overflow: "visible", position: "relative", zIndex: 2, marginBottom: "10px" }}>
-        <div style={{
-          backgroundColor: "white",
-          display: "flex", alignItems: "center", gap: "10px",
-          padding: "0 24px", flexShrink: 0, position: "relative",
-          top: "15px", zIndex: 3, borderRadius: "0 0 4px 0",
-        }}>
-          <div style={{
-            backgroundColor: "#2563eb", borderRadius: "8px",
-            width: "40px", height: "40px",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            color: "white", fontWeight: 700, fontSize: "20px",
-          }}>LC</div>
-          <span style={{ fontWeight: 800, fontSize: "20px", color: "#0d1f3c", whiteSpace: "nowrap" }}>
+        <div
+          className="bg-white flex items-center gap-2 sm:gap-2.5 px-3 sm:px-6 shrink-0 relative top-[15px] z-[3] rounded-br max-w-[calc(100%-24px)]"
+        >
+          <div className="bg-blue-600 rounded-lg w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white font-bold text-base sm:text-xl shrink-0">
+            LC
+          </div>
+          <span className="font-extrabold text-base sm:text-xl text-[#0d1f3c] whitespace-nowrap truncate">
             Laboratorio de Cómputo
           </span>
         </div>
@@ -273,30 +267,54 @@ const confirmarLogout = () => {
           </div>
         </div>
  
-        {/* ── Panel desplegable móvil ── */}
+        {/* ── Drawer desplegable móvil (< md) ── */}
         {menuVisible && (
-          <div className={`md:hidden border-t border-slate-100 bg-white overflow-hidden ${menuAbierto ? 'animate-slide-down' : 'animate-slide-up'}`}>
-            <div className="flex flex-col py-2">
-              {itemsVisibles.map(({ label, icon: Icon, to }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  end={to === "/"}
+          <>
+            <div
+              className="md:hidden fixed inset-0 bg-slate-900/35 z-30 backdrop-blur-[1px]"
+              onClick={toggleMenu}
+            />
+            <div className={`md:hidden fixed inset-y-0 left-0 w-72 max-w-[82vw] bg-white shadow-2xl z-40 flex flex-col ${menuAbierto ? 'animate-fade-in' : 'opacity-0 pointer-events-none'}`}>
+              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-[#0d1f3c] text-white">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
+                    LC
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold truncate">{nombreCompleto}</p>
+                    <p className="text-[11px] text-blue-200">{rolInfo.label}</p>
+                  </div>
+                </div>
+                <button
                   onClick={toggleMenu}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-6 py-3 text-sm transition-colors ${
-                      isActive
-                        ? 'bg-blue-50 text-blue-600 font-semibold border-l-4 border-blue-600'
-                        : 'text-slate-600 border-l-4 border-transparent hover:bg-slate-50'
-                    }`
-                  }
+                  className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+                  aria-label="Cerrar menú"
                 >
-                  <Icon size={17} strokeWidth={2} />
-                  {label}
-                </NavLink>
-              ))}
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto py-2">
+                {itemsVisibles.map(({ label, icon: Icon, to }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={to === "/"}
+                    onClick={toggleMenu}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 px-5 py-3 text-sm transition-colors ${
+                        isActive
+                          ? 'bg-blue-50 text-blue-600 font-semibold border-l-4 border-blue-600'
+                          : 'text-slate-600 border-l-4 border-transparent hover:bg-slate-50'
+                      }`
+                    }
+                  >
+                    <Icon size={17} strokeWidth={2} />
+                    {label}
+                  </NavLink>
+                ))}
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </div>

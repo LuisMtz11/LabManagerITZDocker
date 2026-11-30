@@ -1,6 +1,29 @@
 const express = require("express");
+const path = require("path");
+const multer = require("multer");
 const router = express.Router();
 const {loginLimiter} = require('../middlewares/loginLimiter');
+
+const uploadExcel = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const ext = path.extname(file.originalname || "").toLowerCase();
+    if (ext === ".xlsx" || ext === ".xls") {
+      return cb(null, true);
+    }
+    cb(new Error("Formato de archivo no válido. Solo se permiten archivos .xlsx o .xls."));
+  },
+});
+
+const manejarUploadExcel = (req, res, next) => {
+  uploadExcel.single("archivo")(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message || "Error al procesar el archivo subido." });
+    }
+    next();
+  });
+};
 
 const usuariosC = require("../controllers/usuariosC");
 const equiposC = require("../controllers/equiposC");
@@ -36,6 +59,8 @@ router.get("/dashboard", verificarToken, dashboardC.obtenerDashboard);
 
 /* ── Equipos ── */
 router.get("/equipos", verificarToken, equiposC.obtenerEquipos);
+router.get("/equipos/plantilla", verificarToken, equiposC.descargarPlantilla);
+router.post("/equipos/importar", verificarToken, manejarUploadExcel, equiposC.importarEquipos);
 router.get("/equipos/:id", verificarToken, equiposC.obtenerEquipoPorId);
 router.post("/equipos", verificarToken, equiposC.crearEquipo);
 router.put("/equipos/:id", verificarToken, equiposC.actualizarEquipo);
@@ -58,11 +83,15 @@ router.delete('/modelos/:id', modelosC.eliminarModelo);
 
 // --- PERIFÉRICOS E INCIDENCIAS ---
 router.get('/perifericos', perifericosC.obtenerPerifericos);
+router.get('/perifericos/plantilla', verificarToken, perifericosC.descargarPlantilla);
+router.post('/perifericos/importar', verificarToken, manejarUploadExcel, perifericosC.importarPerifericos);
 router.post('/perifericos', perifericosC.crearPeriferico);
 router.put('/perifericos/:id', perifericosC.actualizarPeriferico);
+router.patch('/perifericos/:id/estado', verificarToken, perifericosC.cambiarEstadoPeriferico);
 router.delete('/perifericos/:id', perifericosC.eliminarPeriferico);
 
-router.post('/perifericos/incidencias', perifericosC.registrarIncidencia);
+router.post('/perifericos/incidencias', verificarToken, perifericosC.registrarIncidencia);
+router.patch('/perifericos/incidencias/:id', verificarToken, perifericosC.actualizarIncidencia);
 router.get('/perifericos/:periferico_id/incidencias', perifericosC.obtenerIncidencias);
 
 
@@ -132,6 +161,7 @@ router.get("/carreras", verificarToken, carrerasC.obtenerCarreras);
 
 /* ── Eventos / Solicitudes temporales ── */
 router.get("/eventos", verificarToken, eventosC.obtenerEventos);
+router.get("/eventos/equipos-disponibles", verificarToken, eventosC.obtenerDisponibilidadEquipos);
 router.get("/eventos/:id", verificarToken, eventosC.obtenerEventoPorId);
 router.post("/eventos", verificarToken, eventosC.crearEvento);
 router.put("/eventos/:id", verificarToken, eventosC.actualizarEvento);

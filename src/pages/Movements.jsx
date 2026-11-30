@@ -160,13 +160,13 @@ const Movements = () => {
   };
 
   if (loading)
-    return <div className="p-8 text-center text-gray-400 font-sans text-sm">Cargando Módulo de Movimientos…</div>;
+    return <div className="p-4 sm:p-8 text-center text-gray-400 font-sans text-sm">Cargando Módulo de Movimientos…</div>;
 
   return (
-    <div className="p-8 bg-slate-50 min-h-screen w-full font-sans">
+    <div className="p-3 sm:p-6 bg-slate-50 min-h-screen w-full font-sans">
 
       {/* HEADER */}
-      <div className="flex justify-between items-start mb-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 sm:mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-1 h-6 bg-blue-600 rounded-full" />

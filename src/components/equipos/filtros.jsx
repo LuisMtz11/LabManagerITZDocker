@@ -14,10 +14,10 @@ const InventoryFilters = ({
 }) => {
   return (
     <div className="p-4 border-b border-gray-100 bg-white space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         
         {/* Búsqueda Omnicanal */}
-        <div className="relative flex-1 max-w-md">
+        <div className="relative w-full lg:flex-1 lg:max-w-md">
           <Search size={18} className="absolute inset-y-0 left-3 my-auto text-gray-400" />
           <input
             type="text"
@@ -29,7 +29,7 @@ const InventoryFilters = ({
         </div>
 
         {/* Contenedor de Selects */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 w-full lg:w-auto">
           
           {/* FILTRO DE ESTADO (Agregado) */}
           <div className="flex flex-col">
@@ -93,7 +93,7 @@ const InventoryFilters = ({
 
           <button 
             onClick={reset} 
-            className="mt-5 p-2 border border-gray-200 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+            className="sm:mt-5 p-2 border border-gray-200 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors self-start sm:self-auto"
           >
             <FilterX size={18} />
           </button>

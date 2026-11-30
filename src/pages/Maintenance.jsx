@@ -50,7 +50,7 @@ const MaintenancePage = () => {
 
       {/* Banner de notificaciones */}
       {bannerVisible && notificaciones.length > 0 && (
-        <div className="mx-6 mt-4 bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden">
+        <div className="mx-3 sm:mx-6 mt-4 bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden">
           <div className="flex items-start gap-3 p-4">
             <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center shrink-0 mt-0.5">
               <Bell size={15} className="text-amber-600" />
@@ -94,7 +94,7 @@ const MaintenancePage = () => {
       )}
 
       {/* Tabs */}
-      <div className="border-b border-gray-200 bg-white px-6 mt-4">
+      <div className="border-b border-gray-200 bg-white px-3 sm:px-6 mt-4 overflow-x-auto">
         <div className="flex gap-1">
           {tabs.map(({ id, label, icon: Icon }) => (
             <button
@@ -121,7 +121,7 @@ const MaintenancePage = () => {
       {/* Contenido del tab activo */}
       {tabActivo === 'equipos' && <MaintenanceForm />}
       {tabActivo === 'programa' && (
-        <div className="p-6">
+        <div className="p-3 sm:p-6">
           <ProgramaPreventivo />
         </div>
       )}

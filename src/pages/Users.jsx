@@ -274,7 +274,7 @@ const ModalUsuario = ({ isOpen, onClose, usuarioEditar, onSuccess,mostrarToast, 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-gray-100">
           <div className="flex items-center gap-3">
@@ -316,7 +316,7 @@ const ModalUsuario = ({ isOpen, onClose, usuarioEditar, onSuccess,mostrarToast, 
         </div>
 
           {/* Nombre y apellidos */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Nombre</label>
               <input
@@ -379,7 +379,7 @@ const ModalUsuario = ({ isOpen, onClose, usuarioEditar, onSuccess,mostrarToast, 
           {/* Rol */}
           <div>
             <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Rol</label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {Object.entries(ROL_INFO).map(([rol, info]) => (
                 <button
                   key={rol} type="button"
@@ -514,10 +514,10 @@ if (isLoading) {
 if (!can('verModuloUsuarios')) return null;
 
   return (
-    <div className="p-8 bg-slate-50 min-h-screen w-full font-sans">
+    <div className="p-3 sm:p-6 bg-slate-50 min-h-screen w-full font-sans">
 
       {/* ── Header ── */}
-      <div className="flex justify-between items-start mb-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 sm:mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-1 h-6 bg-blue-600 rounded-full" />
@@ -525,7 +525,7 @@ if (!can('verModuloUsuarios')) return null;
           </div>
           <p className="text-gray-400 text-sm ml-3">Administra las cuentas y permisos de acceso al sistema.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
           <button
             onClick={() => setShowRoles(v => !v)}
             className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-50 shadow-sm transition-all"
@@ -544,7 +544,7 @@ if (!can('verModuloUsuarios')) return null;
       </div>
 
       {/* ── Stats ── */}
-      <div className="flex gap-3 flex-wrap mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <StatCard label="Total usuarios"  value={usuarios.length} icon={UsersIcon}  color="text-gray-700 border-gray-100" />
         <StatCard label="Administradores" value={totalAdmin}      icon={Shield} color="text-purple-600 border-purple-100" />
         <StatCard label="Servicio"        value={totalServicio}   icon={User}   color="text-blue-600 border-blue-100" />
@@ -555,9 +555,9 @@ if (!can('verModuloUsuarios')) return null;
       {showRoles && <RolesInfoPanel />}
 
       {/* ── Filtros ── */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 mb-4 flex flex-wrap gap-3 items-center">
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 mb-4 flex flex-col sm:flex-row gap-3 sm:items-center">
         {/* Buscador */}
-        <div className="relative flex-1 min-w-[200px]">
+        <div className="relative w-full sm:flex-1 sm:min-w-[200px]">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300" />
           <input
             type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)}
@@ -567,7 +567,7 @@ if (!can('verModuloUsuarios')) return null;
         </div>
 
         {/* Filtro por rol */}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {['todos', 'admin', 'servicio', 'auxiliar'].map(r => (
             <button key={r} onClick={() => setFiltroRol(r)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all capitalize
@@ -588,7 +588,8 @@ if (!can('verModuloUsuarios')) return null;
             <p className="text-sm text-gray-400">Sin usuarios que coincidan</p>
           </div>
         ) : (
-          <table className="w-full text-left text-sm">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm whitespace-nowrap">
             <thead className="bg-gray-50 text-gray-400 font-bold uppercase text-[10px] tracking-widest border-b border-gray-100">
               <tr>
                 <th className="p-4">Usuario</th>
@@ -717,10 +718,11 @@ if (!can('verModuloUsuarios')) return null;
               })}
             </tbody>
           </table>
+          </div>
         )}
 
         {/* Footer con total */}
-        <div className="px-4 py-3 border-t border-gray-50 bg-gray-50/50 flex items-center justify-between">
+        <div className="px-4 py-3 border-t border-gray-50 bg-gray-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <p className="text-[11px] text-gray-400">
             Mostrando {usuariosFiltrados.length} de {usuarios.length} usuarios
           </p>

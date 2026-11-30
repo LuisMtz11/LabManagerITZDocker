@@ -156,7 +156,7 @@ const EventosM = {
     return result.rows[0].n;
   },
 
-  // Equipos disponibles: Activos, sin mantenimiento abierto y sin traslado pendiente.
+  // Equipos disponibles: Activos, sin mantenimiento abierto, sin traslado pendiente y sin evento activo.
   // Es el tope de equipos que se puede solicitar para un evento.
   contarEquiposDisponibles: async () => {
     const result = await pool.query(
@@ -170,6 +170,10 @@ const EventosM = {
          AND NOT EXISTS (
            SELECT 1 FROM movimientos mv
            WHERE mv.equipo_id = e.id_scomp AND mv.devuelto = FALSE
+         )
+         AND NOT EXISTS (
+           SELECT 1 FROM evento_equipos ee
+           WHERE ee.equipo_id = e.id_scomp AND ee.devuelto = FALSE
          )`
     );
     return result.rows[0].n;

@@ -16,7 +16,7 @@ const estadoInicial = () => ({
  
 // Formulario para registrar un mantenimiento nuevo.
 // onGuardado: se llama cuando el servidor lo guardó (el padre recarga equipo e historial).
-export default function FormNuevoMantenimiento({ equipo, abierto, equipoBaja, onGuardado, onActualizarAbierto }) {
+export default function FormNuevoMantenimiento({ equipo, abierto, equipoBaja, motivoRestriccion, onGuardado, onActualizarAbierto }) {
   const { user } = useAuth();
   const nombreResponsable = `${user?.nombre || ''} ${user?.apellido_paterno || ''}`.trim();
  
@@ -58,19 +58,14 @@ export default function FormNuevoMantenimiento({ equipo, abierto, equipoBaja, on
     }
   };
  
-  // No se registra otro mantenimiento si ya hay uno abierto o si el equipo está de baja
-  if (equipoBaja || abierto) {
+  // No se registra otro mantenimiento si ya hay uno abierto, está de baja o no cumple restricciones
+  if (equipoBaja || abierto || motivoRestriccion) {
     return (
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 flex flex-col items-center text-center gap-3">
         <div className="w-10 h-10 rounded-full bg-yellow-50 flex items-center justify-center">
           <AlertCircle size={20} className="text-yellow-600" />
         </div>
-        {equipoBaja ? (
-          <>
-            <h2 className="text-base font-bold text-gray-800">Equipo dado de baja</h2>
-            <p className="text-sm text-gray-500">Ya no se pueden registrar mantenimientos para este equipo.</p>
-          </>
-        ) : (
+        {abierto ? (
           <>
             <h2 className="text-base font-bold text-gray-800">Ya hay un mantenimiento abierto</h2>
             <p className="text-sm text-gray-500">
@@ -83,6 +78,16 @@ export default function FormNuevoMantenimiento({ equipo, abierto, equipoBaja, on
             >
               Actualizar mantenimiento abierto
             </button>
+          </>
+        ) : equipoBaja ? (
+          <>
+            <h2 className="text-base font-bold text-gray-800">Equipo dado de baja</h2>
+            <p className="text-sm text-gray-500">Ya no se pueden registrar mantenimientos para este equipo.</p>
+          </>
+        ) : (
+          <>
+            <h2 className="text-base font-bold text-gray-800">Equipo no disponible para mantenimiento</h2>
+            <p className="text-sm text-gray-500">{motivoRestriccion}</p>
           </>
         )}
       </div>

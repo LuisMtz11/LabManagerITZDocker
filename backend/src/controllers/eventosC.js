@@ -34,6 +34,16 @@ const obtenerEventos = async (req, res) => {
     res.status(500).json({ error: 'Error al obtener solicitudes de eventos' });
   }
 };
+
+const obtenerDisponibilidadEquipos = async (req, res) => {
+  try {
+    const disponibles = await EventosM.contarEquiposDisponibles();
+    res.json({ disponibles });
+  } catch (error) {
+    console.error('Error al verificar disponibilidad de equipos:', error);
+    res.status(500).json({ error: 'Error al verificar la disponibilidad de equipos' });
+  }
+};
  
 const obtenerEventoPorId = async (req, res) => {
   try {
@@ -246,6 +256,7 @@ const marcarEquipoDevuelto = async (req, res) => {
 };
 module.exports = {
   obtenerEventos,
+  obtenerDisponibilidadEquipos,
   obtenerEventoPorId,
   crearEvento,
   actualizarEvento,

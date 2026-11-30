@@ -11,7 +11,7 @@ import ModalAsignarEquipo from './ModalAsignarEquipo';
 // Fila de un equipo asignado al evento
 function EquipoAsignado({ eq, puedeDevolver, onDevolver }) {
   return (
-    <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100">
       <div className="flex items-center gap-3">
         <div className="p-1.5 bg-white rounded-lg border border-gray-200"><Monitor size={14} className="text-gray-500" /></div>
         <div>
@@ -19,8 +19,8 @@ function EquipoAsignado({ eq, puedeDevolver, onDevolver }) {
           <p className="text-[10px] text-gray-400">{eq.marca} {eq.modelo}</p>
         </div>
       </div>
-      <div className="flex items-center gap-3">
-        <div className="text-right">
+      <div className="flex items-center justify-between sm:justify-end gap-3">
+        <div className="sm:text-right">
           <p className="text-[10px] text-gray-400">De <span className="text-gray-600 font-medium">{eq.sacada_de}</span></p>
           <p className="text-[10px] text-gray-400">En <span className="text-gray-600 font-medium">{eq.asignada_en}</span>
             {eq.destino_especifico && <span className="text-gray-400"> · {eq.destino_especifico}</span>}
@@ -190,7 +190,7 @@ export default function EventoDetalle({ evento, onRefresh, onEventoActualizado }
       {/* Equipos asignados */}
       <div className="p-5">
         {/* Resumen y acciones */}
-        <div className="flex items-center justify-between gap-3 mb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
           <p className="text-xs text-gray-400">
             {equipos.length > 0
               ? <>

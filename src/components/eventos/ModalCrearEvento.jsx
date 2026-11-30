@@ -9,10 +9,13 @@ const FORM_VACIO = {
   fecha_inicio: '', fecha_fin: '', cantidad: '',
 };
  
-// Disponible: Activo, sin mantenimiento abierto y sin traslado pendiente
+// Disponible: Activo, sin mantenimiento abierto, sin traslado pendiente y sin evento activo
 // (debe coincidir con eventosM.contarEquiposDisponibles)
 const estaDisponible = (eq) =>
-  eq.estado === 'Activo' && !eq.mantenimiento_abierto && !eq.movimiento_pendiente_id;
+  eq.estado === 'Activo' &&
+  !eq.mantenimiento_abierto &&
+  !eq.movimiento_pendiente_id &&
+  !eq.evento_activo;
  
 const aviso = (title) => Swal.fire({ icon: 'warning', title, confirmButtonColor: '#2563eb' });
  
@@ -80,7 +83,7 @@ export default function ModalCrearEvento({ isOpen, onClose, onSuccess }) {
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-5 border-b border-gray-100">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-blue-50 rounded-xl"><Calendar size={16} className="text-blue-600" /></div>
@@ -100,7 +103,7 @@ export default function ModalCrearEvento({ isOpen, onClose, onSuccess }) {
             <input name="descripcion_lugar" value={form.descripcion_lugar} onChange={handleChange}
               placeholder="Ej. Edificios 2 y 3 (Innovatec)" className={inputCls} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className={labelCls}>Fecha inicio *</label>
               <input type="date" name="fecha_inicio" value={form.fecha_inicio} onChange={handleChange} required className={inputCls} />

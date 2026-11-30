@@ -44,7 +44,7 @@ export default function ModalFalloCritico({ equipo, onCerrar, onReportado }) {
  
   return (
     <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
+      <div className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <h3 className="font-bold text-gray-800 flex items-center gap-2">
             <AlertTriangle size={18} className="text-red-600" /> Reportar fallo crítico

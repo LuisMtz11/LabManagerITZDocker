@@ -111,13 +111,30 @@ const crearMantenimiento = async (req, res) => {
       return res.status(400).json({ error: 'Formato de fecha inválido' });
     }
  
-    // El equipo debe existir y no estar dado de baja
+    // El equipo debe existir, estar Activo y sin movimientos o eventos activos
     const eq = await pool.query('SELECT estado FROM equipos WHERE id_scomp = $1', [equipo_id]);
     if (eq.rows.length === 0) {
       return res.status(404).json({ error: 'El equipo especificado no existe' });
     }
-    if (eq.rows[0].estado === 'Baja') {
-      return res.status(409).json({ error: 'El equipo está dado de baja y no admite más mantenimientos' });
+    if (eq.rows[0].estado !== 'Activo') {
+      return res.status(409).json({
+        error: `El equipo se encuentra en estado "${eq.rows[0].estado}". Solo se puede registrar mantenimiento a equipos con estado "Activo".`,
+      });
+    }
+
+    const [movActivo, eventoActivo] = await Promise.all([
+      pool.query('SELECT id FROM movimientos WHERE equipo_id = $1 AND devuelto = FALSE LIMIT 1', [equipo_id]),
+      pool.query('SELECT evento_id FROM evento_equipos WHERE equipo_id = $1 AND devuelto = FALSE LIMIT 1', [equipo_id]),
+    ]);
+    if (movActivo.rows.length > 0) {
+      return res.status(409).json({
+        error: 'El equipo tiene un movimiento activo sin confirmar devolución. Confirma su retorno antes de registrarlo en mantenimiento.',
+      });
+    }
+    if (eventoActivo.rows.length > 0) {
+      return res.status(409).json({
+        error: 'El equipo está asignado a un evento activo sin devolver. Regístralo como devuelto antes de enviarlo a mantenimiento.',
+      });
     }
  
     // Solo puede haber un mantenimiento abierto por equipo
