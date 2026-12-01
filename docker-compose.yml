@@ -24,7 +24,7 @@ services:
     ports:
       - "5050:80"
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@labmanager.local
+      PGADMIN_DEFAULT_EMAIL: admin@labmanager.com
       PGADMIN_DEFAULT_PASSWORD: 123456
     volumes:
       - pgadmin_data:/var/lib/pgadmin
